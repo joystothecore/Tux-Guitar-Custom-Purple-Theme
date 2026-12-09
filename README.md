@@ -2,6 +2,14 @@
 
 Windows 11 x64 SWT용 VS Code 스타일 보라색 다크 테마 커스텀 에디션입니다. 기준 소스는 `2026-11-29-tuxguitar-next` (`85e9d4da5`)이며, 작업 브랜치는 `feat/purple-edition`, 릴리스 태그는 `v1.2.0`입니다.
 
+![TuxGuitar Purple Edition v1.2.0 실실행 화면](design/SCREENSHOT_V1_2.png)
+
+### 주요 변화 미리보기 (Before / After)
+
+| v1.0 → v1.1 (스크롤바 · DAW 믹서 · 드래그 선택) | v1.2 (Muted Pastel DAW 트랙 매트릭스 · 8px/6px 라운드 · 통합 헤더) |
+| :---: | :---: |
+| ![v1.0 vs v1.1 비교](design/V1_1_BEFORE_AFTER.png) | ![v1.2 트랙 매트릭스 최종 비교](design/V1_2_MATRIX_BEFORE_AFTER.png) |
+
 - **독립 포터블 실행**: `TuxGuitar-Purple.exe` (내장 Java 21 런타임, CMD 창 없음, 독립 `profile\` 폴더 사용, 폴더 이동 지원, 한글·공백·특수문자 악보 경로 지원)
 - **주요 문서**: [빌드 및 유지보수 가이드](BUILD_GUIDE.md) · [디자인 사양](THEME_DESIGN.md) · [진행 기록](PROGRESS.md) · [테스트 결과](TEST_REPORT.md) · [소스 대응표](design/SOURCE_MAP.md)
 - **시안 및 비교**: [v1.1 시안](design/PREVIEW.html) · [v1.2 시안](design/PREVIEW_V1_2.html) · [최종 Before/After](design/V1_2_MATRIX_BEFORE_AFTER.png)
