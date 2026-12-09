@@ -8,9 +8,35 @@
 
 **A modern, VS Code–inspired dark edition of TuxGuitar.**
 
+> I just wanted to practice *Let Me Hear*. Somehow, I ended up redesigning TuxGuitar.
+>
+> 그냥 Let Me Hear를 연습하고 싶었는데, 어쩌다 보니 TuxGuitar를 리디자인하게 됐습니다.
+
 [Releases](https://github.com/joystothecore/Tux-Guitar-Custom-Purple-Theme/releases) · [Source code](https://github.com/joystothecore/Tux-Guitar-Custom-Purple-Theme/tree/feat/purple-edition) · [한국어 안내](#한국어-안내)
 
 </div>
+
+## 💜 한국어 다운로드 · 실행 안내
+
+**Windows 11 64비트용 · 무료 · 별도 Java 설치 불필요**
+
+[![다운로드 페이지](https://img.shields.io/badge/Download-Windows%20x64-7752A3?style=for-the-badge&logo=github&logoColor=white)](https://github.com/joystothecore/Tux-Guitar-Custom-Purple-Theme/releases)
+
+> 현재 공개 배포용 ZIP은 준비 중입니다. Releases에 ZIP이 등록되면 아래 세 단계로 실행할 수 있습니다.
+
+1. **다운로드:** Releases의 Assets에서 `TuxGuitar-Purple-v1.2.0-Windows-x64.zip`을 받습니다. (Source code ZIP이 아닙니다.)
+2. **압축 풀기:** 받은 ZIP 파일 전체를 원하는 폴더에 압축 해제합니다.
+3. **실행:** 압축을 푼 폴더에서 `TuxGuitar-Purple.exe`를 더블클릭합니다.
+
+기존 TuxGuitar를 설치할 필요가 없으며, 설정은 포터블 폴더에 별도로 저장됩니다.
+
+## How it started · 제작 계기
+
+What began as a search for a bass tab for *Let Me Hear* by Fear, and Loathing in Las Vegas turned into a redesign of my music practice environment. I wanted a darker, more cohesive interface, so I experimented with TuxGuitar's theme, then worked with AI coding tools to customize the UI itself.
+
+This is an AI-assisted personal project: I directed the visual design, tested the application, and iterated on the details with coding agents.
+
+베이스 연습을 하려고 Let Me Hear 악보를 찾다가 악보 프로그램의 화면 디자인이 마음에 들지 않아 시작한 프로젝트입니다. 처음에는 색상만 바꾸려 했지만, 결국 AI 코딩 도구를 활용해 스크롤바부터 믹서, 반복 구간 표시, 트랙 매트릭스까지 수정하게 되었습니다. 디자인 방향과 실제 사용 경험은 직접 검수하며 개선했습니다.
 
 ## Designed for focused practice
 
