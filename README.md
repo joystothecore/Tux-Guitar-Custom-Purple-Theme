@@ -107,6 +107,14 @@ Windows 11 x64 개발 환경에서 검증했으며 다른 운영체제 및 환�
 
 ## Credits & license
 
+### Design inspiration · 디자인 레퍼런스
+
+The purple color palette and visual direction were inspired by [Functional Purple](https://marketplace.visualstudio.com/items?itemName=JoshDavies.functional-programming), a VS Code theme by **Josh Davies**, and adapted for TuxGuitar. This is an independent customization, not an official port of that VS Code theme.
+
+Josh Davies의 VS Code 테마인 [Functional Purple](https://marketplace.visualstudio.com/items?itemName=JoshDavies.functional-programming)에서 색상과 시각적 방향성에 영감을 받아 TuxGuitar의 사용 환경에 맞게 재해석했습니다. 해당 테마의 공식 이식판은 아닙니다.
+
+### Upstream project · 원본 프로젝트
+
 Built on [TuxGuitar](https://github.com/helge17/tuxguitar), upstream commit `85e9d4da5` (2026-11-29 development snapshot).
 
 This independent customization is not affiliated with or endorsed by the official TuxGuitar maintainers. The original copyright and license notices remain in the source branch.
