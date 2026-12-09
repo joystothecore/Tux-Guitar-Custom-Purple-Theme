@@ -70,7 +70,10 @@ public class TGMainToolBar extends TGToolBarModel {
 		UITableLayout mainToolBarLayout = new UITableLayout();
 		this.panel.setLayout(mainToolBarLayout);
 		List<UIControl> controls = new ArrayList<UIControl>();
-		mainToolBarLayout.set(UITableLayout.MARGIN, 0f);
+		mainToolBarLayout.set(UITableLayout.MARGIN_TOP, 3f);
+		mainToolBarLayout.set(UITableLayout.MARGIN_BOTTOM, 3f);
+		mainToolBarLayout.set(UITableLayout.MARGIN_LEFT, 8f);
+		mainToolBarLayout.set(UITableLayout.MARGIN_RIGHT, 8f);
 		int col = 1;
 		TGMainToolBarConfigMap configMap = new TGMainToolBarConfigMap();
 		

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ko" class="r2">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TuxGuitar Purple Edition v1.1 — 2차 디자인 시안</title>
+<style>
+:root {
+  --title:#30263F; --sidebar:#332844; --toolbar:#352A46; --main:#3B2F4E;
+  --selected:#58446D; --border:#655277; --text:#EAE2EE; --secondary:#B9A7CC;
+  --icon:#CBBBDD; --accent:#C586FF; --active:#D5A6FF; --line:#82718F;
+  --playing:#514064; --sb-track:#352A46; --sb-thumb:#77638E;
+  --mix-inactive:#514263; --mix-active:#A879D3; --mix-handle:#C586FF;
+  --sel-fill:rgba(197,134,255,0.25); --sel-border:#B58CE5;
+  --measure-sep:#9A88AF;
+  color-scheme:dark; font:13px "Segoe UI","Malgun Gothic",sans-serif;
+  color:var(--text); background:#251D31;
+}
+* {box-sizing:border-box}
+body {margin:0;padding:18px 26px 28px}
+.wrap {max-width:1420px;margin:auto}
+.top {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.top h1 {margin:0;font-size:21px;font-weight:600;letter-spacing:-.02em}
+.top h1 em {font-style:normal;color:var(--active);font-weight:500}
+.top .sub {color:var(--secondary);font-size:12px;margin-top:3px}
+.toggle {display:flex;gap:4px;background:var(--sidebar);border:1px solid var(--border);border-radius:8px;padding:3px}
+.toggle button {border:0;background:transparent;color:var(--secondary);padding:6px 14px;border-radius:6px;font:600 12px inherit;cursor:pointer}
+.toggle button[aria-pressed=true] {background:var(--selected);color:var(--text)}
+
+/* App Window Frame */
+.app {background:var(--title);border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:0 18px 44px rgba(15,10,24,.55)}
+
+/* Title Bar */
+.titlebar {height:32px;background:var(--title);display:flex;align-items:center;padding:0 0 0 12px;gap:8px;font-size:12px;color:var(--text)}
+.winbtns {margin-left:auto;display:flex;height:100%}
+.winbtns span {width:42px;display:grid;place-items:center;color:var(--secondary);font-size:12px}
+
+/* Menu Bar: v1.1 (#352A46 + border) vs Round-2 (Unified #30263F with Title Bar, clean border) */
+.menubar {height:26px;display:flex;align-items:center;gap:16px;padding:0 12px;font-size:12px;background:var(--toolbar);color:var(--text);border-bottom:1px solid var(--border)}
+html.r2 .menubar {background:var(--title);color:var(--icon);border-bottom:1px solid #443558}
+html.r2 .menubar span:first-child {color:var(--text)}
+
+/* Main Toolbar */
+.toolbar {height:40px;display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--toolbar);border-bottom:1px solid var(--border)}
+html.r2 .toolbar {height:44px;padding:0 14px;gap:8px;background:var(--toolbar);border-bottom:1px solid #4C3C61}
+.tb-group {display:flex;align-items:center;gap:3px}
+.tb-sep {width:1px;height:18px;background:var(--border);margin:0 4px;opacity:.75}
+.tb-btn {width:26px;height:26px;display:grid;place-items:center;color:var(--icon);font-size:13px;border-radius:0}
+.tb-btn.active {background:var(--selected);color:var(--active)}
+.timer {font:600 15px Consolas,monospace;padding:3px 10px;color:var(--text);background:transparent}
+html.r2 .timer {background:var(--sidebar);border:1px solid var(--border);border-radius:6px;color:var(--active);padding:4px 12px}
+.tempo {color:var(--secondary);font-size:12px;margin-left:4px}
+
+/* Main Workspace */
+.work {display:grid;grid-template-columns:188px 1fr;border-bottom:1px solid var(--border)}
+
+/* Left Edit Sidebar */
+.sidebar {background:var(--sidebar);border-right:1px solid var(--border);padding:8px 8px 10px;display:flex;flex-direction:column;gap:8px;position:relative}
+.card {border:1px solid var(--border);padding:6px 8px 8px;border-radius:0;background:transparent}
+html.r2 .card {border-radius:8px;background:#392D4C;border:1px solid #56446A;padding:7px 9px 9px}
+.card-title {font-size:11px;color:var(--secondary);margin-bottom:6px;font-weight:600;letter-spacing:.02em}
+.card-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.s-btn {height:24px;display:grid;place-items:center;color:var(--icon);font-size:12px;background:transparent;border-radius:0}
+.s-btn.on {background:var(--selected);color:var(--text)}
+html.r2 .s-btn.on {border-radius:6px;box-shadow:inset 0 0 0 1px #7B6396}
+
+/* Editor + Document Tabs */
+.editor {display:flex;flex-direction:column;background:var(--main);min-width:0}
+.tabs {height:32px;background:var(--sidebar);display:flex;align-items:flex-end;gap:0;padding:0;border-bottom:1px solid var(--border)}
+html.r2 .tabs {height:35px;padding:4px 8px 0;gap:4px;border-bottom:1px solid var(--border)}
+.tab {height:100%;display:flex;align-items:center;gap:12px;padding:0 12px;font-size:12px;color:var(--secondary);background:var(--sidebar);border-right:1px solid var(--border)}
+.tab.active {background:var(--selected);color:var(--text);box-shadow:inset 0 -2px 0 var(--accent)}
+html.r2 .tab {height:30px;border-radius:6px 6px 0 0;border:1px solid transparent;border-bottom:0;background:#3A2E4D}
+html.r2 .tab.active {background:var(--selected);border-color:var(--border);border-bottom:0;box-shadow:inset 0 -2px 0 var(--accent)}
+.tab .x {font-size:11px;color:var(--icon);opacity:.8}
+
+/* Score Area */
+.score-wrap {display:flex;height:368px;position:relative}
+.score-canvas {flex:1;min-width:0;position:relative;background:var(--main)}
+.score-canvas canvas {width:100%;height:100%;display:block}
+.sb-v {width:10px;background:var(--sb-track);position:relative;border-left:1px solid #463759}
+.sb-v i {position:absolute;left:2px;right:2px;top:16px;height:110px;background:var(--sb-thumb);border-radius:4px}
+
+/* Bottom Area: Mixer + Track Table + Measure Matrix */
+.bottom {display:grid;grid-template-columns:236px 1fr;background:var(--toolbar);min-height:132px}
+.mixer {background:var(--sidebar);border-right:1px solid var(--border);padding:10px 12px;display:flex;flex-direction:column;gap:10px}
+html.r2 .mixer-card {background:#392D4C;border:1px solid #56446A;border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:8px}
+.m-row {display:flex;align-items:center;gap:8px;font-size:11.5px}
+.m-name {flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
+.fader {width:76px;height:4px;border-radius:2px;background:var(--mix-inactive);position:relative;flex:none}
+.fader b {position:absolute;left:0;top:0;bottom:0;width:var(--v);background:var(--mix-active);border-radius:2px}
+.fader em {position:absolute;left:var(--v);top:50%;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:50%;background:var(--mix-handle);box-shadow:0 0 0 2px rgba(197,134,255,.22)}
+.m-val {width:32px;text-align:right;font:500 11px Consolas,monospace;color:var(--secondary)}
+
+/* Track Table & Instrument Color Matrix */
+.tracks-wrap {display:flex;flex-direction:column;min-width:0}
+.tracks {width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
+.tracks th {height:26px;background:var(--toolbar);color:var(--secondary);font-weight:500;text-align:left;padding:0 8px;border-bottom:1px solid var(--border);border-right:1px solid #4A3A60}
+.tracks td {height:28px;padding:0 8px;border-bottom:1px solid #423357;border-right:1px solid #4A3A60;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tracks tr:nth-child(odd) td {background:var(--sidebar)}
+.tracks tr:nth-child(even) td {background:var(--toolbar)}
+.tracks tr.sel td {background:var(--selected)}
+.tracks td.matrix-td {padding:0;background:var(--sidebar)!important}
+.matrix {display:flex;align-items:center;height:28px;padding:0 4px}
+.m-cell-wrap {width:26px;height:28px;display:grid;place-items:center;position:relative;flex:none;border-right:1px solid #4A3B5E}
+html.r2 .m-cell-wrap {border-right:1px solid rgba(154,136,175,0.48)}
+html.r2 .m-cell-wrap.bar4 {border-right:1px solid var(--measure-sep)}
+.m-block {width:24px;height:26px;border-radius:0;background:var(--raw);position:relative;display:grid;place-items:center}
+html.r2 .m-block {width:20px;height:18px;border-radius:5px;background:var(--harm);box-shadow:inset 0 1px 0 rgba(255,255,255,0.14)}
+.m-block.rest {background:#443659}
+html.r2 .m-block.rest {background:#3E3152;border:1px solid #5F4D75;box-shadow:none}
+.m-block.in-sel {outline:1.5px solid var(--sel-border);outline-offset:-1px}
+.m-block.caret::after {content:"";width:8px;height:8px;border-radius:2px;background:#1F162B}
+html.r2 .m-block.caret::after {width:7px;height:7px;border-radius:3px;background:#FAF5FF;box-shadow:0 0 0 1.5px rgba(36,24,52,.65)}
+.sb-h {height:10px;background:var(--sb-track);border-top:1px solid #463759;position:relative;margin-top:auto}
+.sb-h i {position:absolute;top:2px;bottom:2px;left:18px;width:260px;background:var(--sb-thumb);border-radius:4px}
+
+/* Legend Cards below */
+.cards {display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.info-card {background:var(--sidebar);border:1px solid var(--border);border-radius:8px;padding:12px 14px}
+.info-card h2 {margin:0 0 6px;font-size:13px;color:var(--active)}
+.info-card p {margin:0;font-size:12px;color:var(--secondary);line-height:1.55}
+.info-card code {color:var(--text);background:#423357;padding:1px 5px;border-radius:4px;font-size:11px}
+</style>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>TuxGuitar <em>Purple Edition v1.1</em> — 2차 디자인 시안</h1>
+      <div class="sub" id="subText">현재 보기: 2차 개선안 (라운드 매트릭스 · 밝은 마디선 #9A88AF · 8px/6px 라운드 패널/탭 · VS Code형 통합 상단 헤더)</div>
+    </div>
+    <div class="toggle">
+      <button id="btnR2" aria-pressed="true">2차 개선안</button>
+      <button id="btnV11" aria-pressed="false">현재 v1.1</button>
+    </div>
+  </div>
+
+  <div class="app">
+    <div class="titlebar">
+      <span>🎸</span><span>TuxGuitar - sample.tg</span>
+      <div class="winbtns"><span>─</span><span>□</span><span>×</span></div>
+    </div>
+    <div class="menubar">
+      <span>파일</span><span>편집</span><span>보기</span><span>작곡</span><span>트랙</span><span>마디</span><span>박자</span><span>마커</span><span>플레이어</span><span>도구</span><span>도움말</span>
+    </div>
+    <div class="toolbar">
+      <div class="tb-group"><span class="tb-btn">📄</span><span class="tb-btn">📂</span><span class="tb-btn">💾</span><span class="tb-btn">🖨</span></div>
+      <span class="tb-sep"></span>
+      <div class="tb-group"><span class="tb-btn">↩</span><span class="tb-btn">↪</span><span class="tb-btn active">◧</span><span class="tb-btn">◫</span></div>
+      <span class="tb-sep"></span>
+      <div class="tb-group"><span class="tb-btn">⏮</span><span class="tb-btn">⏪</span><span class="tb-btn">▶</span><span class="tb-btn">⏹</span><span class="tb-btn">⏩</span><span class="tb-btn">⏭</span></div>
+      <span class="tb-sep"></span>
+      <span class="timer">0:00:12.4</span>
+      <span class="tempo">♩ = 120</span>
+    </div>
+
+    <div class="work">
+      <aside class="sidebar">
+        <div class="card">
+          <div class="card-title">편집</div>
+          <div class="card-grid"><span class="s-btn on">⬌</span><span class="s-btn">✎</span><span class="s-btn on">1</span><span class="s-btn">2</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">작곡</div>
+          <div class="card-grid"><span class="s-btn">4/4</span><span class="s-btn">♩</span><span class="s-btn">|:</span><span class="s-btn">:|</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">길이</div>
+          <div class="card-grid"><span class="s-btn on">𝅝</span><span class="s-btn">𝅗𝅥</span><span class="s-btn">♩</span><span class="s-btn">♪</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">셈여림</div>
+          <div class="card-grid"><span class="s-btn">p</span><span class="s-btn">mp</span><span class="s-btn on">f</span><span class="s-btn">ff</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">효과</div>
+          <div class="card-grid"><span class="s-btn">~</span><span class="s-btn">↗</span><span class="s-btn">H</span><span class="s-btn">P</span></div>
+        </div>
+      </aside>
+
+      <section class="editor">
+        <div class="tabs">
+          <div class="tab active"><span>sample.tg</span><span class="x">×</span></div>
+          <div class="tab"><span>riff_idea.gp5</span><span class="x">×</span></div>
+        </div>
+        <div class="score-wrap">
+          <div class="score-canvas"><canvas id="score"></canvas></div>
+          <div class="sb-v"><i></i></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="bottom">
+      <div class="mixer">
+        <div class="mixer-card">
+          <div class="m-row"><span class="m-name">Clean Electric Guitar 1</span><span class="fader" style="--v:100%"><b></b><em></em></span><span class="m-val">100%</span></div>
+          <div class="m-row"><span class="m-name">Fingered Electric Bass</span><span class="fader" style="--v:76%"><b></b><em></em></span><span class="m-val">76%</span></div>
+          <div class="m-row"><span class="m-name">Standard Drum Kit</span><span class="fader" style="--v:84%"><b></b><em></em></span><span class="m-val">84%</span></div>
+        </div>
+      </div>
+      <div class="tracks-wrap">
+        <table class="tracks">
+          <colgroup><col style="width:36px"><col style="width:52px"><col style="width:170px"><col style="width:165px"><col></colgroup>
+          <thead><tr><th>N°</th><th>S-M</th><th>이름</th><th>악기</th><th>마디 매트릭스 (4~12마디 선택 예시)</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div class="sb-h"><i></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="info-card">
+      <h2>1. 하단 악기 컬러 블록 · 마디 구분선</h2>
+      <p>셀 라운드 <code>5px</code> + 셀 간격 <code>3.5px</code> 확보, 원색 빨강을 Purple 조화 팔레트(트랙별 고유색상 유지)로 정돈, 마디 구분선을 <code>#9A88AF</code>로 상향.</p>
+    </div>
+    <div class="info-card">
+      <h2>2. 사이드 패널 · 탭 라운드</h2>
+      <p>좌측 편집 그룹 카드·믹서 카드 <code>8px</code> 라운드, 문서 탭 상단 및 타이머 배지 <code>6px</code> 라운드. (네이티브 Win32 ToolItem 개별 버튼 라운드는 SWT 제약으로 제외)</p>
+    </div>
+    <div class="info-card">
+      <h2>3. 상단 메뉴 · 툴바 VS Code화</h2>
+      <p>메뉴바 배경을 타이틀 바와 동일한 <code>#30263F</code>로 통합하고 <code>menuBarBorderColor</code>로 거친 경계선 제거, 툴바 패딩·구분선·타이머 배지로 위계 정돈.</p>
+    </div>
+  </div>
+</div>
+<script>
+const trackData = [
+  { name:"Guitar (standard tuning)", inst:"Clean Electric Guitar 1", raw:"#FF0000", harm:"#B76A9F", sel:true,  rests:[7],    caret:14 },
+  { name:"Bass (4-string)",          inst:"Fingered Electric Bass",  raw:"#2B72D6", harm:"#7C87C8", sel:false, rests:[1,7],  caret:-1 },
+  { name:"Drums",                    inst:"Standard Drum Kit",       raw:"#D98A2B", harm:"#B5957E", sel:false, rests:[1,2,7],caret:-1 }
+];
+const tbody = document.getElementById("tbody");
+trackData.forEach((t, idx) => {
+  const tr = document.createElement("tr");
+  if (t.sel) tr.className = "sel";
+  let cells = "";
+  for (let m = 1; m <= 18; m++) {
+    const isRest = t.rests.includes(m);
+    const inSel = t.sel && m >= 4 && m <= 14;
+    const isCaret = m === t.caret;
+    const bar4 = (m % 4 === 0) ? " bar4" : "";
+    cells += `<span class="m-cell-wrap${bar4}"><i class="m-block${isRest?' rest':''}${inSel?' in-sel':''}${isCaret?' caret':''}" style="--raw:${t.raw};--harm:${t.harm}"></i></span>`;
+  }
+  tr.innerHTML = `<td>${idx+1}</td><td>— —</td><td>${t.name}</td><td>${t.inst}</td><td class="matrix-td"><div class="matrix">${cells}</div></td>`;
+  tbody.appendChild(tr);
+});
+
+function paintScore() {
+  const c = document.getElementById("score");
+  const r = c.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  c.width = r.width * dpr; c.height = r.height * dpr;
+  const ctx = c.getContext("2d"); ctx.scale(dpr, dpr);
+  const w = r.width, h = r.height;
+  ctx.fillStyle = "#3B2F4E"; ctx.fillRect(0, 0, w, h);
+
+  const drawSystem = (y0, startBar, selRange) => {
+    const left = 26, right = w - 24, barW = (right - left) / 6;
+    if (selRange) {
+      const [s1, s2] = selRange;
+      const sx = left + s1 * barW, sw = (s2 - s1) * barW;
+      ctx.fillStyle = "rgba(197,134,255,0.25)";
+      ctx.fillRect(sx, y0 - 12, sw, 114);
+      ctx.strokeStyle = "#B58CE5"; ctx.lineWidth = 1.5;
+      ctx.strokeRect(sx, y0 - 12, sw, 114);
+    }
+    ctx.strokeStyle = "#82718F"; ctx.lineWidth = 1;
+    for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(left, y0 + i * 7); ctx.lineTo(right, y0 + i * 7); ctx.stroke(); }
+    for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(left, y0 + 52 + i * 8); ctx.lineTo(right, y0 + 52 + i * 8); ctx.stroke(); }
+    ctx.strokeStyle = "#EAE2EE"; ctx.lineWidth = 1.2;
+    for (let b = 0; b <= 6; b++) {
+      const x = left + b * barW;
+      ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y0 + 28); ctx.moveTo(x, y0 + 52); ctx.lineTo(x, y0 + 92); ctx.stroke();
+      if (b < 6) {
+        ctx.fillStyle = "#B9A7CC"; ctx.font = "11px Consolas,monospace"; ctx.fillText(String(startBar + b), x + 4, y0 - 6);
+        ctx.fillStyle = "#EAE2EE"; ctx.font = "11px Consolas,monospace";
+        ctx.fillText(String((b * 2) % 9), x + barW * 0.35, y0 + 64 + (b % 3) * 8);
+        ctx.fillText(String((b * 2 + 2) % 9), x + barW * 0.68, y0 + 56 + ((b + 1) % 3) * 8);
+      }
+    }
+  };
+  drawSystem(44, 1, [3, 6]);
+  drawSystem(208, 7, [0, 3]);
+}
+paintScore();
+window.addEventListener("resize", paintScore);
+
+function setMode(isR2) {
+  document.documentElement.classList.toggle("r2", isR2);
+  document.getElementById("btnR2").setAttribute("aria-pressed", String(isR2));
+  document.getElementById("btnV11").setAttribute("aria-pressed", String(!isR2));
+  document.getElementById("subText").textContent = isR2
+    ? "현재 보기: 2차 개선안 (라운드 매트릭스 · 밝은 마디선 #9A88AF · 8px/6px 라운드 패널/탭 · VS Code형 통합 상단 헤더)"
+    : "현재 보기: 현재 v1.1 (비교용 — 직각 빨강 블록 · 어두운 마디선 · 직각 패널/탭 · 분리형 메뉴바)";
+}
+document.getElementById("btnR2").onclick = () => setMode(true);
+document.getElementById("btnV11").onclick = () => setMode(false);
+</script>
+</body>
+</html>

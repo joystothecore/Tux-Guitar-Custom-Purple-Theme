@@ -197,7 +197,7 @@ public class TGTableViewer implements TGEventListener {
 		if (track == null) {
 			return;
 		}
-		int width = Math.round(track.countMeasures() * this.table.getRowHeight());
+		int width = Math.round(TGTableMeasureLayout.getTotalWidth(track.countMeasures(), this.table.getRowHeight()));
 		int canvasWidth = Math.round(this.table.getColumnCanvas().getControl().getBounds().getWidth());
 		this.hScroll.setIncrement(Math.round(this.table.getRowHeight()));
 		this.hScroll.setMaximum(Math.max((width - canvasWidth), 0));
@@ -316,7 +316,10 @@ public class TGTableViewer implements TGEventListener {
 						public void onMouseDown(final UIMouseEvent event) {
 							new TGSyncProcessLocked(getContext(), new Runnable() {
 								public void run() {
-									int index = (int)((event.getPosition().getX() + getHScrollSelection()) / getTable().getRowHeight());
+									int index = TGTableMeasureLayout.getMeasureIndexAt(
+											event.getPosition().getX() + getHScrollSelection(),
+											track.countMeasures(),
+											getTable().getRowHeight());
 									if( index >= 0 && index < track.countMeasures() ){
 										TGMeasure measure = track.getMeasure(index);
 										TGBeat beat = TuxGuitar.getInstance().getSongManager().getMeasureManager().getFirstBeat(measure.getBeats());
@@ -496,19 +499,21 @@ public class TGTableViewer implements TGEventListener {
 		int hScrollSelection = this.hScroll.getValue();
 		int hScrollThumb = this.hScroll.getThumb();
 
-		float measureSize = this.table.getRowHeight();
-		float measurePosition = ((selectedMeasure * measureSize) - measureSize);
+		float rowHeight = this.table.getRowHeight();
+		int measureIdx = Math.max(0, selectedMeasure - 1);
+		float measurePosition = TGTableMeasureLayout.getMeasureX(measureIdx, rowHeight);
+		float measureWidth = TGTableMeasureLayout.getCellWidth(rowHeight);
 
-		// reduce margin is window is very small to avoid left <-> right oscillations
-		while (hScrollThumb < 4 * nbMeasuresMargin* measureSize)  {
+		// reduce margin if window is very small to avoid left <-> right oscillations
+		while (hScrollThumb < 4 * nbMeasuresMargin * rowHeight) {
 			nbMeasuresMargin--;
 		}
 
-		if((measurePosition - hScrollSelection) < 0 ){
+		float marginPx = nbMeasuresMargin * rowHeight;
+		if ((measurePosition - hScrollSelection) < 0) {
 			this.hScroll.setValue(Math.max(Math.round(measurePosition), 0));
-		}
-		else if((measurePosition + (1+nbMeasuresMargin)*measureSize - hScrollSelection ) > hScrollThumb){
-			this.hScroll.setValue(Math.max(Math.round(measurePosition - nbMeasuresMargin*measureSize), 0));
+		} else if ((measurePosition + measureWidth + marginPx - hScrollSelection) > hScrollThumb) {
+			this.hScroll.setValue(Math.max(Math.round(measurePosition - marginPx), 0));
 		}
 	}
 

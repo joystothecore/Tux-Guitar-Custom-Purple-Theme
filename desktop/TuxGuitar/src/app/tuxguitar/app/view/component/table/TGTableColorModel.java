@@ -27,6 +27,8 @@ public class TGTableColorModel {
 	public static final int CELL_BACKGROUND = 9;
 	public static final int CELL_REST_MEASURE = 10;
 	public static final int CARET_LIGHT = 11;
+	public static final int CELL_REST_BORDER = 12;
+	public static final int MEASURE_SEPARATOR = 13;
 
 	private UIColor[] colors;
 
@@ -38,7 +40,7 @@ public class TGTableColorModel {
 		UIAppearance appearance = TGApplication.getInstance(context).getAppearance();;
 		TGProperties properties = TGSkinManager.getInstance(context).getCurrentSkinProperties();
 		UIFactory factory = TGApplication.getInstance(context).getFactory();
-		UIColorModel[] colorModels = new UIColorModel[12];
+		UIColorModel[] colorModels = new UIColorModel[14];
 
 		// names of properties which are configurable by skin
 		HashMap<Integer, String> colorProperties = new HashMap<Integer, String>();
@@ -48,11 +50,13 @@ public class TGTableColorModel {
 		colorProperties.put(ODD_LINE_FOREGROUND, "table.odd-line.foreground");
 		colorProperties.put(CELL_BACKGROUND, "table.cell.background");
 		colorProperties.put(CELL_REST_MEASURE, "table.cell.rest-measure");
+		colorProperties.put(CELL_REST_BORDER, "table.cell.rest-border");
+		colorProperties.put(MEASURE_SEPARATOR, "table.measure.separator");
 
 		// defaults
 		colorModels[DEFAULT] = new UIColorModel(0x00, 0x00, 0x00);	// BLACK
-		colorModels[CARET_DARK] = new UIColorModel(0x00, 0x00, 0x00);	// BLACK
-		colorModels[CARET_LIGHT] = new UIColorModel(0xFF, 0xFF, 0xFF);	// WHITE
+		colorModels[CARET_DARK] = new UIColorModel(0x1F, 0x16, 0x2B);
+		colorModels[CARET_LIGHT] = new UIColorModel(0xFA, 0xF5, 0xFF);
 		colorModels[HEADER] = appearance.getColorModel(UIColorAppearance.WidgetBackground);
 		colorModels[EVEN_LINE_BACKGROUND] = appearance.getColorModel(UIColorAppearance.WidgetHighlightBackground);
 		colorModels[EVEN_LINE_FOREGROUND] = appearance.getColorModel(UIColorAppearance.WidgetHighlightForeground);
@@ -61,7 +65,9 @@ public class TGTableColorModel {
 		colorModels[SELECTED_LINE_BACKGROUND] = appearance.getColorModel(UIColorAppearance.InputSelectedBackground);
 		colorModels[SELECTED_LINE_FOREGROUND] = appearance.getColorModel(UIColorAppearance.InputSelectedForeground);
 		colorModels[CELL_BACKGROUND] = appearance.getColorModel(UIColorAppearance.WidgetLightBackground);
-		colorModels[CELL_REST_MEASURE] = appearance.getColorModel(UIColorAppearance.WidgetSelectedBackground);
+		colorModels[CELL_REST_MEASURE] = new UIColorModel(0x4B, 0x3C, 0x60);
+		colorModels[CELL_REST_BORDER] = new UIColorModel(0x4B, 0x3C, 0x60);
+		colorModels[MEASURE_SEPARATOR] = new UIColorModel(0x9A, 0x88, 0xAF);
 
 		// (re)define colors (override defaults by user parameter if relevant)
 		if (this.colors!=null) {

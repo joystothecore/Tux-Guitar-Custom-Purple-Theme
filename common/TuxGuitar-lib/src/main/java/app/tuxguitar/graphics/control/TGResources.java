@@ -33,7 +33,11 @@ public class TGResources {
 	private UIColor scoreNoteColor;
 	private UIColor tabNoteColor;
 	private UIColor playNoteColor;
+	public static final int LOOP_GRADIENT_STEPS = 64;
+
 	private UIColor selectionColor;
+	private UIColor selectionBorderColor;
+	private UIColor[] loopGradientColors;
 	private UIColor colorWhite;
 	private UIColor colorBlack;
 	private UIColor loopSMarkerColor;
@@ -124,6 +128,37 @@ public class TGResources {
 	    return this.selectionColor;
     }
 
+	public UIColor getSelectionBorderColor() {
+		return this.selectionBorderColor;
+	}
+
+	public UIColor getLoopGradientColor(double normalizedPosition) {
+		if (this.loopGradientColors == null || this.loopGradientColors.length == 0) {
+			return this.loopSMarkerColor;
+		}
+		double clamped = Math.max(0.0, Math.min(1.0, normalizedPosition));
+		int index = (int) Math.round(clamped * (this.loopGradientColors.length - 1));
+		return this.loopGradientColors[index];
+	}
+
+	public static UIColorModel interpolateLoopGradient(double normalizedPosition) {
+		double t = Math.max(0.0, Math.min(1.0, normalizedPosition));
+		// 0%: #80CBB4 (128, 203, 180) -> 50%: #B48BE0 (180, 139, 224) -> 100%: #E49AB6 (228, 154, 182)
+		int r, g, b;
+		if (t <= 0.5) {
+			double f = t * 2.0;
+			r = (int) Math.round(0x80 + (0xB4 - 0x80) * f);
+			g = (int) Math.round(0xCB + (0x8B - 0xCB) * f);
+			b = (int) Math.round(0xB4 + (0xE0 - 0xB4) * f);
+		} else {
+			double f = (t - 0.5) * 2.0;
+			r = (int) Math.round(0xB4 + (0xE4 - 0xB4) * f);
+			g = (int) Math.round(0x8B + (0x9A - 0x8B) * f);
+			b = (int) Math.round(0xE0 + (0xB6 - 0xE0) * f);
+		}
+		return new UIColorModel(r, g, b);
+	}
+
 	public UIColor getColorWhite() {
 		return this.colorWhite;
 	}
@@ -166,6 +201,12 @@ public class TGResources {
 		this.tabNoteColor = getColor(style.getTabNoteColor());
 		this.playNoteColor = getColor(style.getPlayNoteColor());
 		this.selectionColor = getColor(style.getSelectionColor());
+		this.selectionBorderColor = getColor(new UIColorModel(0xB5, 0x8C, 0xE5));
+		this.loopGradientColors = new UIColor[LOOP_GRADIENT_STEPS];
+		for (int i = 0; i < LOOP_GRADIENT_STEPS; i++) {
+			double t = (double) i / (double) (LOOP_GRADIENT_STEPS - 1);
+			this.loopGradientColors[i] = getColor(interpolateLoopGradient(t));
+		}
 		this.loopSMarkerColor = getColor(style.getLoopSMarkerColor());
 		this.loopEMarkerColor = getColor(style.getLoopEMarkerColor());
 		this.measureNumberColor = getColor(style.getMeasureNumberColor());

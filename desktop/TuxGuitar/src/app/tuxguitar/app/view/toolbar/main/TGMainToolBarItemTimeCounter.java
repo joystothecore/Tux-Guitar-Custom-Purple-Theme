@@ -45,11 +45,16 @@ import app.tuxguitar.util.TGContext;
 public class TGMainToolBarItemTimeCounter extends TGMainToolBarItem implements TGEventListener {
 	private static final String COLOR_BACKGROUND = "widget.transport.backgroundColor";
 	private static final String COLOR_FOREGROUND = "widget.transport.foregroundColor";
+	private static final String COLOR_PILL_BG = "widget.transport.pillBackgroundColor";
+	private static final String COLOR_PILL_BORDER = "widget.transport.pillBorderColor";
 	private static final TGSkinnableColor[] SKINNABLE_COLORS = new TGSkinnableColor[] {
-			new TGSkinnableColor(COLOR_BACKGROUND, new UIColorModel(0x00, 0x00, 0x00)),
-			new TGSkinnableColor(COLOR_FOREGROUND, new UIColorModel(0xF0, 0xF0, 0xF0)), };
-	private static final float TIMESTAMP_H_MARGIN = 8f;
-	private static final float TIMESTAMP_V_MARGIN_FACTOR = 1.6f;
+			new TGSkinnableColor(COLOR_BACKGROUND, new UIColorModel(0x35, 0x2A, 0x46)),
+			new TGSkinnableColor(COLOR_FOREGROUND, new UIColorModel(0xEA, 0xE2, 0xEE)),
+			new TGSkinnableColor(COLOR_PILL_BG, new UIColorModel(0x33, 0x28, 0x44)),
+			new TGSkinnableColor(COLOR_PILL_BORDER, new UIColorModel(0x65, 0x52, 0x77)), };
+	private static final float TIMESTAMP_H_MARGIN = 11f;
+	private static final float TIMESTAMP_V_MARGIN_FACTOR = 1.65f;
+	private static final float PILL_RADIUS = 6f;
 	// need to define a min size for timestamp canvas, or in Windows/SWT version the
 	// .onPaint method of associated UIPaintListener is never called
 	// these min size values are dummy values, > 0 and < any realistic value
@@ -62,6 +67,8 @@ public class TGMainToolBarItemTimeCounter extends TGMainToolBarItem implements T
 	private UIWindow parentWindow;
 	private UIColor backgroundColor;
 	private UIColor foregroundColor;
+	private UIColor pillBgColor;
+	private UIColor pillBorderColor;
 	private UIFontModel fontModel;
 	private UIFont font;
 	private long timestamp = -1;
@@ -184,6 +191,8 @@ public class TGMainToolBarItemTimeCounter extends TGMainToolBarItem implements T
 		TGColorManager tgColorManager = TGColorManager.getInstance(TGMainToolBarItemTimeCounter.this.context);
 		this.backgroundColor = tgColorManager.getColor(COLOR_BACKGROUND);
 		this.foregroundColor = tgColorManager.getColor(COLOR_FOREGROUND);
+		this.pillBgColor = tgColorManager.getColor(COLOR_PILL_BG);
+		this.pillBorderColor = tgColorManager.getColor(COLOR_PILL_BORDER);
 	}
 
 	private void loadFont() {
@@ -243,13 +252,34 @@ public class TGMainToolBarItemTimeCounter extends TGMainToolBarItem implements T
 			newWidth = size.getWidth();
 			newHeight = size.getHeight();
 		}
-		if (this.backgroundColor.isDisposed() || this.foregroundColor.isDisposed()) {
+		if (this.backgroundColor.isDisposed() || this.foregroundColor.isDisposed()
+				|| this.pillBgColor == null || this.pillBgColor.isDisposed()) {
 			this.loadColors();
 		}
+		// Outer toolbar background
+		painter.setAntialias(false);
 		painter.setBackground(this.backgroundColor);
 		painter.initPath(UIPainter.PATH_FILL);
 		painter.addRectangle(0f, 0f, newWidth, newHeight);
 		painter.closePath();
+
+		// 6px rounded timer badge
+		float pad = 1.5f;
+		float pw = Math.max(4f, newWidth - pad * 2f);
+		float ph = Math.max(4f, newHeight - pad * 2f);
+		float r = Math.min(PILL_RADIUS, Math.min(pw, ph) / 2f);
+		painter.setAntialias(true);
+		painter.setBackground(this.pillBgColor);
+		painter.initPath(UIPainter.PATH_FILL);
+		painter.addRoundedRectangle(pad, pad, pw, ph, r);
+		painter.closePath();
+
+		painter.setForeground(this.pillBorderColor);
+		painter.setLineWidth(1f);
+		painter.initPath(UIPainter.PATH_DRAW);
+		painter.addRoundedRectangle(pad + 0.5f, pad + 0.5f, pw - 1f, ph - 1f, Math.max(1f, r - 0.5f));
+		painter.closePath();
+
 		painter.setForeground(this.foregroundColor);
 		painter.drawString(time, TIMESTAMP_H_MARGIN, this.yTimestamp);
 	}

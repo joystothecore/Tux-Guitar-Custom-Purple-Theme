@@ -37,7 +37,12 @@ import app.tuxguitar.util.TGMusicKeyUtils;
  */
 public class TGMeasureImpl extends TGMeasure{
 
-	private static final int SELECTION_ALPHA = 18;
+	private static final int SELECTION_ALPHA = 64;
+	private static final float SELECTION_RADIUS = 8f;
+	private static final float LOOP_RIBBON_HEIGHT = 6f;
+	private static final float LOOP_RIBBON_RADIUS = 3f;
+
+	private long lastLoopSignature = Long.MIN_VALUE;
 
 	/**
 	 * Espacio por defecto de la clave
@@ -637,7 +642,8 @@ public class TGMeasureImpl extends TGMeasure{
 			UIColor background = this.isPlaying(layout) ? layout.getResources().getBackgroundColorPlaying() : layout.getResources().getBackgroundColor();
 			painter.setBackground(background);
 
-			if(!bufferEnabled || shouldRepaintBuffer(resourceBuffer, this.isPlaying(layout), layout.isLastMeasure(this))){
+			long loopSignature = computeLoopSignature(layout);
+			if(!bufferEnabled || shouldRepaintBuffer(resourceBuffer, this.isPlaying(layout), layout.isLastMeasure(this), loopSignature)){
 				UIPainter bufferPainter = painter;
 				float x = (bufferEnabled ? 0 : getPosX());
 				float y = (bufferEnabled ? 0 : getPosY());
@@ -672,11 +678,20 @@ public class TGMeasureImpl extends TGMeasure{
 		}
 		this.wasPlayingWhenLastPainted = this.isPlaying(layout);
 		this.wasLastWhenLastPainted = layout.isLastMeasure(this);
+		this.lastLoopSignature = computeLoopSignature(layout);
 	}
 
-	private boolean shouldRepaintBuffer(TGResourceBuffer resourceBuffer, boolean isPlaying, boolean isLast){
+	private long computeLoopSignature(TGLayout layout) {
+		int[] range = layout.getLoopMeasureRange();
+		if (range == null) {
+			return 0L;
+		}
+		return (((long) range[0]) << 32) | (range[1] & 0xFFFFFFFFL);
+	}
+
+	private boolean shouldRepaintBuffer(TGResourceBuffer resourceBuffer, boolean isPlaying, boolean isLast, long loopSignature){
 		return (!isBufferCreated() || getBuffer().isDisposed(resourceBuffer) || (isPlaying != this.wasPlayingWhenLastPainted)
-				|| (isLast != this.wasLastWhenLastPainted));
+				|| (isLast != this.wasLastWhenLastPainted) || (loopSignature != this.lastLoopSignature));
 	}
 
 	private void paintRepeatEnding(TGLayout layout,UIPainter painter, float fromX, float fromY){
@@ -1123,28 +1138,75 @@ public class TGMeasureImpl extends TGMeasure{
 		}
 	}
 
-	private void paintLoopMarker(TGLayout layout,UIPainter painter, float fromX, float fromY){
-		if( layout.hasLoopMarker( this ) ){
-			int size = Math.round( layout.getLoopMarkerSpacing() - (1f * layout.getScale()));
-			if( layout.getComponent().isLoopSHeader(this.getHeader())){
-				float x = (fromX + Math.round(size / 2f) );
-				float y = (fromY + getTs().getPosition(TGTrackSpacing.POSITION_LOOP_MARKER));
-				layout.setLoopSMarkerStyle(painter);
-				paintLoopMarker(painter, x, y, size);
-			}
-			if( layout.getComponent().isLoopEHeader(this.getHeader())){
-				float x = (fromX + getWidth(layout) + getSpacing() - size );
-				float y = (fromY + getTs().getPosition(TGTrackSpacing.POSITION_LOOP_MARKER));
-				layout.setLoopEMarkerStyle(painter);
-				paintLoopMarker(painter, x, y, size);
+	private void paintLoopMarker(TGLayout layout, UIPainter painter, float fromX, float fromY){
+		int[] range = layout.getLoopMeasureRange();
+		if (range == null) {
+			return;
+		}
+		int loopStart = range[0];
+		int loopEnd = range[1];
+		int measureNum = this.getNumber();
+		if (measureNum < loopStart || measureNum > loopEnd) {
+			return;
+		}
+
+		float scale = layout.getScale();
+		float height = LOOP_RIBBON_HEIGHT * scale;
+		float radius = Math.min(LOOP_RIBBON_RADIUS * scale, height / 2f);
+		float measureWidth = getWidth(layout) + getSpacing();
+		boolean isStart = (measureNum == loopStart);
+		boolean isEnd = (measureNum == loopEnd);
+
+		float xStart = isStart ? (fromX + 2f * scale) : fromX;
+		float xEnd = isEnd ? (fromX + measureWidth - 2f * scale) : (fromX + measureWidth);
+		if (xEnd <= xStart) {
+			return;
+		}
+
+		float y = fromY + getTs().getPosition(TGTrackSpacing.POSITION_LOOP_MARKER);
+		double totalMeasures = (double) (loopEnd - loopStart + 1);
+		double t0 = (double) (measureNum - loopStart) / totalMeasures;
+		double t1 = (double) (measureNum - loopStart + 1) / totalMeasures;
+
+		float bodyStart = isStart ? Math.min(xEnd, xStart + radius) : xStart;
+		float bodyEnd = isEnd ? Math.max(bodyStart, xEnd - radius) : xEnd;
+		float totalSpan = Math.max(1f, xEnd - xStart);
+
+		painter.setAlpha(255);
+		painter.setAntialias(true);
+
+		// Rounded start cap (3px radius)
+		if (isStart && radius > 0.5f) {
+			painter.setBackground(layout.getResources().getLoopGradientColor(t0));
+			painter.initPath(UIPainter.PATH_FILL);
+			painter.addCircle(xStart + radius, y + height / 2f, radius * 2f);
+			painter.closePath();
+		}
+		// Rounded end cap (3px radius)
+		if (isEnd && radius > 0.5f) {
+			painter.setBackground(layout.getResources().getLoopGradientColor(t1));
+			painter.initPath(UIPainter.PATH_FILL);
+			painter.addCircle(xEnd - radius, y + height / 2f, radius * 2f);
+			painter.closePath();
+		}
+
+		// Smooth global-normalized linear gradient slices (no border, no shadow)
+		if (bodyEnd > bodyStart) {
+			float bodyWidth = bodyEnd - bodyStart;
+			int slices = Math.max(1, Math.min(48, Math.round(bodyWidth / (3f * scale))));
+			float sliceW = bodyWidth / slices;
+			painter.setAntialias(false);
+			for (int i = 0; i < slices; i++) {
+				float sx = bodyStart + i * sliceW;
+				float sw = (i == slices - 1) ? (bodyEnd - sx) : (sliceW + 0.6f);
+				double frac = ((sx + sw * 0.5f) - xStart) / totalSpan;
+				double t = t0 + (t1 - t0) * Math.max(0.0, Math.min(1.0, frac));
+				painter.setBackground(layout.getResources().getLoopGradientColor(t));
+				painter.initPath(UIPainter.PATH_FILL);
+				painter.addRectangle(sx, y, sw, height);
+				painter.closePath();
 			}
 		}
-	}
-
-	private void paintLoopMarker(UIPainter painter, float x, float y, float size){
-		painter.initPath( UIPainter.PATH_FILL );
-		painter.addRectangle(x, y, size, size);
-		painter.closePath();
 	}
 
 	private void paintMarker(TGLayout layout, UIPainter painter, float fromX, float fromY){
@@ -1437,11 +1499,12 @@ public class TGMeasureImpl extends TGMeasure{
 		float y = getTopEdge(layout);
 		float width = getBeatRightEdge(layout, (TGBeatImpl) to) - x;
 		float height = getBottomEdge(layout) - y;
+		float r = Math.min(SELECTION_RADIUS * layout.getScale(), Math.min(width, height) / 2f);
 
 		for (int style : new int[] {UIPainter.PATH_FILL, UIPainter.PATH_DRAW}) {
 			initSelectionPath(layout, painter, style);
 			painter.setAlpha(style == UIPainter.PATH_FILL ? SELECTION_ALPHA : 255);
-			painter.addRectangle(x, y, width, height);
+			painter.addRoundedRectangle(x, y, width, height, r);
 			painter.closePath();
 		}
 	}
@@ -1451,17 +1514,27 @@ public class TGMeasureImpl extends TGMeasure{
 		float x2 = getRightEdge(layout);
 		float y1 = getTopEdge(layout);
 		float y2 = getBottomEdge(layout);
+		float r = Math.min(SELECTION_RADIUS * layout.getScale(), Math.min(x2 - x1, y2 - y1) / 2f);
+		float cp = (float) (r - r * 4.0 * (Math.sqrt(2.0) - 1.0) / 3.0);
 
 		initSelectionPath(layout, painter, UIPainter.PATH_FILL);
 		painter.setAlpha(SELECTION_ALPHA);
-		painter.addRectangle(x1, y1, x2 - x1, y2 - y1);
+		painter.moveTo(x2, y1);
+		painter.lineTo(x1 + r, y1);
+		painter.cubicTo(x1 + cp, y1, x1, y1 + cp, x1, y1 + r);
+		painter.lineTo(x1, y2 - r);
+		painter.cubicTo(x1, y2 - cp, x1 + cp, y2, x1 + r, y2);
+		painter.lineTo(x2, y2);
+		painter.lineTo(x2, y1);
 		painter.closePath();
 
 		initSelectionPath(layout, painter, UIPainter.PATH_DRAW);
 		painter.setAlpha(255);
 		painter.moveTo(x2, y2);
-		painter.lineTo(x1, y2);
-		painter.lineTo(x1, y1);
+		painter.lineTo(x1 + r, y2);
+		painter.cubicTo(x1 + cp, y2, x1, y2 - cp, x1, y2 - r);
+		painter.lineTo(x1, y1 + r);
+		painter.cubicTo(x1, y1 + cp, x1 + cp, y1, x1 + r, y1);
 		painter.lineTo(x2, y1);
 		painter.closePath();
 	}
@@ -1475,17 +1548,27 @@ public class TGMeasureImpl extends TGMeasure{
 		float x2 = getBeatRightEdge(layout, (TGBeatImpl) to);
 		float y1 = getTopEdge(layout);
 		float y2 = getBottomEdge(layout);
+		float r = Math.min(SELECTION_RADIUS * layout.getScale(), Math.min(x2 - x1, y2 - y1) / 2f);
+		float cp = (float) (r - r * 4.0 * (Math.sqrt(2.0) - 1.0) / 3.0);
 
 		initSelectionPath(layout, painter, UIPainter.PATH_FILL);
 		painter.setAlpha(SELECTION_ALPHA);
-		painter.addRectangle(x1, y1, x2 - x1, y2 - y1);
+		painter.moveTo(x1, y1);
+		painter.lineTo(x2 - r, y1);
+		painter.cubicTo(x2 - cp, y1, x2, y1 + cp, x2, y1 + r);
+		painter.lineTo(x2, y2 - r);
+		painter.cubicTo(x2, y2 - cp, x2 - cp, y2, x2 - r, y2);
+		painter.lineTo(x1, y2);
+		painter.lineTo(x1, y1);
 		painter.closePath();
 
 		initSelectionPath(layout, painter, UIPainter.PATH_DRAW);
 		painter.setAlpha(255);
 		painter.moveTo(x1, y2);
-		painter.lineTo(x2, y2);
-		painter.lineTo(x2, y1);
+		painter.lineTo(x2 - r, y2);
+		painter.cubicTo(x2 - cp, y2, x2, y2 - cp, x2, y2 - r);
+		painter.lineTo(x2, y1 + r);
+		painter.cubicTo(x2, y1 + cp, x2 - cp, y1, x2 - r, y1);
 		painter.lineTo(x1, y1);
 		painter.closePath();
 	}
@@ -1516,11 +1599,13 @@ public class TGMeasureImpl extends TGMeasure{
 
 	private void initSelectionPath(TGLayout layout, UIPainter painter, int style) {
 		float scale = layout.getScale();
-		painter.setLineWidth(1f * scale);
-		painter.setForeground(layout.getResources().getSelectionColor());
+		painter.setLineWidth(style == UIPainter.PATH_DRAW ? 1.5f * scale : 1f * scale);
+		painter.setForeground(style == UIPainter.PATH_DRAW
+				? layout.getResources().getSelectionBorderColor()
+				: layout.getResources().getSelectionColor());
 		painter.setBackground(layout.getResources().getSelectionColor());
 		painter.initPath(style);
-		painter.setAntialias(false);
+		painter.setAntialias(true);
 	}
 
 	private float getRightEdge(TGLayout layout) {

@@ -794,8 +794,47 @@ public abstract class TGLayout {
 		return (isLastMeasure(measure.getHeader()));
 	}
 
+	public int[] getLoopMeasureRange(){
+		TGSong song = getSong();
+		if (song == null) {
+			return null;
+		}
+		int count = song.countMeasureHeaders();
+		int start = -1;
+		int end = -1;
+		for (int i = 0; i < count; i++) {
+			TGMeasureHeader mh = song.getMeasureHeader(i);
+			if (getComponent().isLoopSHeader(mh)) {
+				start = mh.getNumber();
+			}
+			if (getComponent().isLoopEHeader(mh)) {
+				end = mh.getNumber();
+			}
+		}
+		if (start < 0 && end < 0) {
+			return null;
+		}
+		if (start < 0) {
+			start = 1;
+		}
+		if (end < 0) {
+			end = count;
+		}
+		if (start > end) {
+			int tmp = start;
+			start = end;
+			end = tmp;
+		}
+		return new int[] { start, end };
+	}
+
 	public boolean hasLoopMarker(TGMeasureHeader mh){
-		return (getComponent().isLoopSHeader(mh) || getComponent().isLoopEHeader(mh));
+		int[] range = getLoopMeasureRange();
+		if (range == null) {
+			return false;
+		}
+		int num = mh.getNumber();
+		return (num >= range[0] && num <= range[1]);
 	}
 
 	public boolean hasLoopMarker(TGMeasure measure){

@@ -4,6 +4,7 @@ import java.util.List;
 
 import app.tuxguitar.app.TuxGuitar;
 import app.tuxguitar.app.action.TGActionProcessorListener;
+import app.tuxguitar.app.system.icons.TGColorManager;
 import app.tuxguitar.app.system.icons.TGIconManager;
 import app.tuxguitar.app.ui.TGApplication;
 import app.tuxguitar.app.view.component.tab.Tablature;
@@ -13,6 +14,7 @@ import app.tuxguitar.document.TGDocumentManager;
 import app.tuxguitar.song.models.TGSong;
 import app.tuxguitar.ui.UIFactory;
 import app.tuxguitar.ui.layout.UITableLayout;
+import app.tuxguitar.ui.resource.UIColor;
 import app.tuxguitar.ui.toolbar.UIToolBar;
 import app.tuxguitar.ui.widget.UIContainer;
 import app.tuxguitar.ui.widget.UIControl;
@@ -67,7 +69,31 @@ public abstract class TGEditToolBarSection implements TGToolBarSection {
 	}
 
 	public void loadIcons() {
+		this.applySectionColors();
 		this.loadSectionIcons();
+	}
+
+	private void applySectionColors() {
+		if (this.toolBarContainer != null && !this.toolBarContainer.isDisposed()) {
+			TGColorManager colorManager = TGColorManager.getInstance(this.toolBar.getContext());
+			UIColor bg = colorManager.getColor(TGEditToolBar.COLOR_SIDEBAR_BACKGROUND);
+			UIColor cardBg = colorManager.getColor(TGEditToolBar.COLOR_SIDEBAR_CARD_BACKGROUND);
+			UIColor fg = colorManager.getColor(TGEditToolBar.COLOR_SIDEBAR_FOREGROUND);
+			UIColor childBg = (cardBg != null && !cardBg.isDisposed()) ? cardBg : bg;
+			if (bg != null && !bg.isDisposed()) {
+				this.toolBarContainer.setBgColor(bg);
+			}
+			if (childBg != null && !childBg.isDisposed()) {
+				for (UIControl child : this.toolBarContainer.getChildren()) {
+					if (!child.isDisposed()) {
+						child.setBgColor(childBg);
+					}
+				}
+			}
+			if (fg != null && !fg.isDisposed()) {
+				this.toolBarContainer.setFgColor(fg);
+			}
+		}
 	}
 
 	public void loadProperties() {

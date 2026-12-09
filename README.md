@@ -1,3 +1,15 @@
+# TuxGuitar Purple Edition v1.2.0
+
+Windows 11 x64 SWT용 VS Code 스타일 보라색 다크 테마 커스텀 에디션입니다. 기준 소스는 `2026-11-29-tuxguitar-next` (`85e9d4da5`)이며, 작업 브랜치는 `feat/purple-edition`, 릴리스 태그는 `v1.2.0`입니다.
+
+- **독립 포터블 실행**: `TuxGuitar-Purple.exe` (내장 Java 21 런타임, CMD 창 없음, 독립 `profile\` 폴더 사용, 폴더 이동 지원, 한글·공백·특수문자 악보 경로 지원)
+- **주요 문서**: [빌드 및 유지보수 가이드](BUILD_GUIDE.md) · [디자인 사양](THEME_DESIGN.md) · [진행 기록](PROGRESS.md) · [테스트 결과](TEST_REPORT.md) · [소스 대응표](design/SOURCE_MAP.md)
+- **시안 및 비교**: [v1.1 시안](design/PREVIEW.html) · [v1.2 시안](design/PREVIEW_V1_2.html) · [최종 Before/After](design/V1_2_MATRIX_BEFORE_AFTER.png)
+
+> 기존 오픈소스 TuxGuitar(LGPL) 라이선스 및 원작자 저작권 고지(`docs/LICENSE`, `AUTHORS`, `Symbolic-dark/skin.info`)를 그대로 유지합니다.
+
+---
+
 # TuxGuitar
 
 ## Description

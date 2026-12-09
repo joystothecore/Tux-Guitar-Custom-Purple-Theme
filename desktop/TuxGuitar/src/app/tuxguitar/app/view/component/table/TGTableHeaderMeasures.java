@@ -72,12 +72,15 @@ public class TGTableHeaderMeasures implements TGTableHeader, TGBufferedPainterHa
 
 	private TGMeasureHeader getMeasureHeaderAt(float x) {
 		Tablature tablature = table.getViewer().getEditor().getTablature();
-
+		TGSong song = tablature.getSong();
 		int scrollX = this.table.getViewer().getHScrollSelection();
-		float cellSize = this.table.getRowHeight();
+		float rowHeight = this.table.getRowHeight();
 
-		int index = (int) Math.floor((x + scrollX) / cellSize);
-		return tablature.getSongManager().getMeasureHeader(tablature.getSong(), index + 1);
+		int index = TGTableMeasureLayout.getMeasureIndexAt(x + scrollX, song.countMeasureHeaders(), rowHeight);
+		if (index < 0) {
+			return null;
+		}
+		return tablature.getSongManager().getMeasureHeader(song, index + 1);
 	}
 
 	public void paintControl(UIPainter painter) {
@@ -105,13 +108,19 @@ public class TGTableHeaderMeasures implements TGTableHeader, TGBufferedPainterHa
 		painter.setAntialias(true);
 
 		int count = song.countMeasureHeaders();
-		int j = (int) Math.floor(scrollX / cellSize);
-		for (float x = -scrollX + j * cellSize; j < count && x < width; j++, x += cellSize) {
+		float cellW = TGTableMeasureLayout.getCellWidth(cellSize);
+		int startIdx = Math.max(0, TGTableMeasureLayout.getMeasureIndexAt(scrollX, count, cellSize) - 1);
+		for (int j = startIdx; j < count; j++) {
+			float x = TGTableMeasureLayout.getMeasureX(j, cellSize) - scrollX;
+			if (x >= width) {
+				break;
+			}
 			TGMeasureHeader header = song.getMeasureHeader(j);
 			// additional check (markerSize): is there enough room to draw marker?
-			if (header.hasMarker() && this.imgMarker!=null && markerSize>10.0f) {
+			if (header.hasMarker() && this.imgMarker != null && markerSize > 10.0f) {
+				float mx = x + (cellW - markerSize) * 0.5f;
 				painter.drawImage(this.imgMarker, 0, 0, this.imgMarker.getWidth(), this.imgMarker.getHeight(),
-						x + markerMargin, markerMargin, markerSize, markerSize);
+						mx, markerMargin, markerSize, markerSize);
 			}
 		}
 	}
