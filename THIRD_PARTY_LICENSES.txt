@@ -1,0 +1,37 @@
+TuxGuitar Purple Edition v1.2.0 — Third-Party Licenses & Notices
+================================================================
+
+TuxGuitar Purple Edition is an unofficial custom build of TuxGuitar.
+All corresponding modified source code and build instructions are publicly
+available at:
+  https://github.com/joystothecore/Tux-Guitar-Custom-Purple-Theme
+
+1. TuxGuitar (Core Application & Plugins)
+   - Upstream: https://github.com/helge17/tuxguitar
+   - License: GNU Lesser General Public License v2.1 (LGPL-2.1)
+   - Full text: see LICENSE (docs/LICENSE) and AUTHORS
+
+2. Bundled Java Runtime Environment (jre/)
+   - Runtime: OpenJDK 21 / JetBrains Runtime 21.0.11 (trimmed via jlink)
+   - License: GNU General Public License v2 with Classpath Exception (GPL-2.0-with-classpath-exception)
+   - Full per-module legal notices: see jre/legal/
+
+3. Eclipse SWT (lib/swt.jar — win32 x86_64)
+   - Project: Eclipse Platform SWT
+   - License: Eclipse Public License 2.0 (EPL-2.0)
+
+4. Purple Icon Skin (share/skins/Purple/)
+   - Derived from TuxGuitar's Symbolic-dark skin and GNOME Symbolic Icons
+   - Authors: Cyclopsian, The GNOME Project, TuxGuitar contributors
+   - License: CC-BY-SA 3.0 / LGPL (see desktop/TuxGuitar/src-skins/Symbolic/Gnome/COPYING*)
+
+5. Bundled Native Audio & Runtime Libraries
+   - FluidSynth (libfluidsynth-3.dll): LGPL-2.1
+   - libsndfile (libsndfile-1.dll): LGPL-2.1
+   - GLib / GObject / GThread (libglib-2.0-0.dll, etc.): LGPL-2.1
+   - libinstpatch (libinstpatch-2.dll): LGPL-2.1
+   - MinGW-w64 / GCC runtime libraries: ZPL / GPL with GCC Runtime Library Exception
+
+6. TuxGuitar-Purple.exe Native Launcher
+   - Source: tools/launcher/tuxguitar_purple_launcher.c
+   - License: LGPL-2.1 (matching TuxGuitar)
