@@ -2,7 +2,7 @@
 
 <img src="assets/purple-banner.svg" alt="TuxGuitar Purple — A refined tablature experience" width="100%">
 
-[![Version](https://img.shields.io/badge/version-1.2.0-B48BE0?style=flat-square)](https://github.com/joystothecore/Tux-Guitar-Custom-Purple-Theme/releases)
+[![Version](https://img.shields.io/badge/version-1.2.1-B48BE0?style=flat-square)](https://github.com/joystothecore/Tux-Guitar-Custom-Purple-Theme/releases)
 [![Platform](https://img.shields.io/badge/platform-Windows%20x64-77638E?style=flat-square)](#compatibility)
 [![License](https://img.shields.io/badge/license-LGPL-80CBB4?style=flat-square)](https://github.com/joystothecore/Tux-Guitar-Custom-Purple-Theme/tree/feat/purple-edition/docs/LICENSE)
 
@@ -22,9 +22,9 @@
 
 [![다운로드 페이지](https://img.shields.io/badge/Download-Windows%20x64-7752A3?style=for-the-badge&logo=github&logoColor=white)](https://github.com/joystothecore/Tux-Guitar-Custom-Purple-Theme/releases)
 
-> 현재 공개 배포용 ZIP은 준비 중입니다. Releases에 ZIP이 등록되면 아래 세 단계로 실행할 수 있습니다.
+> v1.2.1은 일부 Guitar Pro 악보의 시간 정보 읽기 오류를 수정했습니다. [Windows x64 ZIP 다운로드](https://github.com/joystothecore/Tux-Guitar-Custom-Purple-Theme/releases/download/v1.2.1/TuxGuitar-Purple-v1.2.1-Windows-x64.zip) · [SHA-256](https://github.com/joystothecore/Tux-Guitar-Custom-Purple-Theme/releases/download/v1.2.1/TuxGuitar-Purple-v1.2.1-Windows-x64.zip.sha256)
 
-1. **다운로드:** Releases의 Assets에서 `TuxGuitar-Purple-v1.2.0-Windows-x64.zip`을 받습니다. (Source code ZIP이 아닙니다.)
+1. **다운로드:** Releases의 Assets에서 `TuxGuitar-Purple-v1.2.1-Windows-x64.zip`을 받습니다. (Source code ZIP이 아닙니다.)
 2. **압축 풀기:** 받은 ZIP 파일 전체를 원하는 폴더에 압축 해제합니다.
 3. **실행:** 압축을 푼 폴더에서 `TuxGuitar-Purple.exe`를 더블클릭합니다.
 
@@ -65,7 +65,7 @@ TuxGuitar Purple Edition is an independent, unofficial customization of the open
 
 Visit the [Releases page](https://github.com/joystothecore/Tux-Guitar-Custom-Purple-Theme/releases) for published packages.
 
-**Release status:** The v1.2.0 source tag exists, but the public Windows ZIP was not yet available when this page was prepared. Once the portable ZIP is published:
+v1.2.1 fixes a dependency mismatch when reading Guitar Pro timestamps. [Download Windows x64 ZIP](https://github.com/joystothecore/Tux-Guitar-Custom-Purple-Theme/releases/download/v1.2.1/TuxGuitar-Purple-v1.2.1-Windows-x64.zip) · [SHA-256](https://github.com/joystothecore/Tux-Guitar-Custom-Purple-Theme/releases/download/v1.2.1/TuxGuitar-Purple-v1.2.1-Windows-x64.zip.sha256)
 
 1. Download the Windows x64 portable ZIP from Releases.
 2. Extract the entire archive into a writable folder.

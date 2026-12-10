@@ -22,7 +22,7 @@
   <text x="58" y="190" fill="#D9CDE6" font-size="23">A refined tablature experience.</text>
   <text x="58" y="226" fill="#B9A7CC" font-size="16">VS Code–inspired UI. Built for focused music practice.</text>
   <g font-size="13" font-weight="600" fill="#D9CDE6">
-   <rect x="58" y="258" width="92" height="32" rx="7" fill="#47385E"/><text x="104" y="278" text-anchor="middle">v1.2.0</text>
+   <rect x="58" y="258" width="92" height="32" rx="7" fill="#47385E"/><text x="104" y="278" text-anchor="middle">v1.2.1</text>
    <rect x="160" y="258" width="130" height="32" rx="7" fill="#47385E"/><text x="225" y="278" text-anchor="middle">WINDOWS x64</text>
    <rect x="300" y="258" width="130" height="32" rx="7" fill="#47385E"/><text x="365" y="278" text-anchor="middle">OPEN SOURCE</text>
   </g>
