@@ -1,4 +1,4 @@
-"""Build standalone portable package for TuxGuitar Purple Edition v1.2.0 with bundled JRE and native EXE launcher."""
+"""Build standalone portable package for TuxGuitar Purple Edition v1.2.1 with bundled JRE and native EXE launcher."""
 from pathlib import Path
 import shutil
 import subprocess
@@ -7,7 +7,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC_PKG = ROOT / ".work" / "releases" / "v1.2-final-windows-swt-x86_64"
-OUT_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(r"C:\Users\ASUS\TuxGuitar-Purple-v1.2.0")
+OUT_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(r"C:\Users\ASUS\TuxGuitar-Purple-v1.2.1")
 
 JBR_HOME = Path(r"C:\Users\ASUS\.jdks\jbr-21.0.11")
 JLINK = JBR_HOME / "bin" / "jlink.exe"

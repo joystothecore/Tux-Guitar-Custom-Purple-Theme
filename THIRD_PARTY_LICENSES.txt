@@ -1,4 +1,4 @@
-TuxGuitar Purple Edition v1.2.0 — Third-Party Licenses & Notices
+TuxGuitar Purple Edition v1.2.1 — Third-Party Licenses & Notices
 ================================================================
 
 TuxGuitar Purple Edition is an unofficial custom build of TuxGuitar.
@@ -35,3 +35,6 @@ available at:
 6. TuxGuitar-Purple.exe Native Launcher
    - Source: tools/launcher/tuxguitar_purple_launcher.c
    - License: LGPL-2.1 (matching TuxGuitar)
+
+7. Apache Commons Compress 1.28.0 and Commons IO 2.20.0
+   - Apache License 2.0. See META-INF/LICENSE.txt and META-INF/NOTICE.txt in each JAR.

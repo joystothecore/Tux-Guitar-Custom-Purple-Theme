@@ -1,5 +1,9 @@
 # TuxGuitar Purple Edition 디자인 시안
 
+## v1.2.1 적용 범위
+
+이 버전은 Guitar Pro 읽기 의존성을 수정한 패치다. 현재 화면 사양과 스크린샷은 v1.2 디자인을 기준으로 한다.
+
 2026-12-09 · Windows x64 SWT · 디자인 승인용
 
 [브라우저 시안](design/PREVIEW.html) · [현재 프로그램의 UI 부분 캡처](design/CURRENT_UI.png) · [소스와 설정 대응표](design/SOURCE_MAP.md)

@@ -1,5 +1,11 @@
 # TuxGuitar Purple Edition — Windows x64 SWT 빌드 가이드
 
+## v1.2.1 Windows x64 패키징
+
+Commons Compress 1.28.0과 Commons IO 2.20.0을 함께 배포한다. 버전은 `desktop/pom.xml`과 `common/TuxGuitar-lib/pom.xml`에서 관리한다. 이번 ZIP은 v1.2.0 배포 스테이징에 수정 JAR와 배포 안내를 반영해 생성했다. 기존 전체 빌드 절차는 아래에 있다.
+
+패키지의 `lib/commons-io.jar` SHA-256은 `df90bba0fe3cb586b7f164e78fe8f8f4da3f2dd5c27fa645f888100ccc25dd72`이다. 압축 전 개인 profile을 제외하고, 압축 후 ZIP 무결성과 내부 JAR를 확인한다.
+
 2026-12-09 · 기준 커밋 `85e9d4da5` (`2026-11-29-tuxguitar-next`) · 브랜치 `feat/purple-edition`
 
 이 문서는 기존 TuxGuitar 설치본과 `%APPDATA%\tuxguitar` 설정을 건드리지 않고, Windows 11 x64 환경에서 TuxGuitar SWT 포터블 빌드를 재현하고 격리 실행하는 절차를 정리합니다.

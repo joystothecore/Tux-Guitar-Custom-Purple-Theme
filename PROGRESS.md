@@ -1,5 +1,9 @@
 # TuxGuitar Purple Edition 진행 기록
 
+## v1.2.1 · 2026-12-10
+
+Guitar Pro 읽기 오류 수정 커밋은 `a1b7099cc`다. Windows x64 포터블에 Commons IO 2.20.0을 포함하고 ZIP과 SHA-256을 배포한다. 한국어·영어 안내와 빌드·검증 기록을 함께 갱신했다.
+
 > 이 문서는 `README.md`에서 링크된 진행 기록 문서(`PROGRESS.md`)입니다. 기존 Codex 세션이 `README.md`와 `THEME_DESIGN.md`를 작성한 직후 사용량 한도 소진으로 중단되어 `PROGRESS.md`가 생성되지 않은 상태였으며, 인수인계 검수 시점(2026-12-09)에 최초 생성 및 인수인계 섹션을 기록했습니다.
 
 ---

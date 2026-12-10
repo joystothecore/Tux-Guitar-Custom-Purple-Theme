@@ -1,4 +1,4 @@
-# TuxGuitar Purple Edition v1.2.0
+# TuxGuitar Purple Edition v1.2.1
 
 > **Unofficial Custom Edition** — This is an independent, community/personal dark-theme customization of the open-source [TuxGuitar](https://github.com/helge17/tuxguitar) (Windows x64 SWT), built on commit `85e9d4da5` (`2026-11-29-tuxguitar-next`). It is not affiliated with or endorsed by the official TuxGuitar maintainers.
 
@@ -6,15 +6,17 @@ A VS Code–inspired purple dark theme for **TuxGuitar Windows x64 SWT**, packag
 
 ![TuxGuitar Purple Edition v1.2.0 Live Screenshot](design/SCREENSHOT_V1_2.png)
 
+v1.2.1 fixes a library mismatch when opening Guitar Pro archives containing timestamp metadata.
+
 ## Download
 
-- **GitHub Releases**: [v1.2.0 Release Page](https://github.com/joystothecore/Tux-Guitar-Custom-Purple-Theme/releases/tag/v1.2.0)
-- **Direct Download (Windows x64 Portable ZIP)**: [TuxGuitar-Purple-v1.2.0-Windows-x64.zip](https://github.com/joystothecore/Tux-Guitar-Custom-Purple-Theme/releases/download/v1.2.0/TuxGuitar-Purple-v1.2.0-Windows-x64.zip)
-- **Checksum**: [TuxGuitar-Purple-v1.2.0-Windows-x64.zip.sha256](https://github.com/joystothecore/Tux-Guitar-Custom-Purple-Theme/releases/download/v1.2.0/TuxGuitar-Purple-v1.2.0-Windows-x64.zip.sha256)
+- **GitHub Releases**: [v1.2.1 Release Page](https://github.com/joystothecore/Tux-Guitar-Custom-Purple-Theme/releases/tag/v1.2.1)
+- **Direct Download (Windows x64 Portable ZIP)**: [TuxGuitar-Purple-v1.2.1-Windows-x64.zip](https://github.com/joystothecore/Tux-Guitar-Custom-Purple-Theme/releases/download/v1.2.1/TuxGuitar-Purple-v1.2.1-Windows-x64.zip)
+- **Checksum**: [TuxGuitar-Purple-v1.2.1-Windows-x64.zip.sha256](https://github.com/joystothecore/Tux-Guitar-Custom-Purple-Theme/releases/download/v1.2.1/TuxGuitar-Purple-v1.2.1-Windows-x64.zip.sha256)
 
 ## Installation & Usage
 
-1. Download `TuxGuitar-Purple-v1.2.0-Windows-x64.zip` and extract it to any folder (e.g., `C:\Apps\TuxGuitar-Purple-v1.2.0`).
+1. Download `TuxGuitar-Purple-v1.2.1-Windows-x64.zip` and extract it to any folder (e.g., `C:\Apps\TuxGuitar-Purple-v1.2.1`).
 2. Double-click **`TuxGuitar-Purple.exe`** to launch (no CMD window, no external Java required).
 3. You can move the folder anywhere — all paths are relative and settings are stored inside the portable `profile\` folder without touching your existing `%APPDATA%\tuxguitar` configuration.
 4. Supports opening score files directly via command-line arguments or drag-and-drop (including Korean, spaces, and special characters in file paths).
@@ -53,8 +55,10 @@ A VS Code–inspired purple dark theme for **TuxGuitar Windows x64 SWT**, packag
 
 > **비공식 커스텀 에디션 안내** — 본 프로젝트는 오픈소스 [TuxGuitar](https://github.com/helge17/tuxguitar)의 Windows x64 SWT 버전을 기반으로 제작된 비공식 보라색 다크 테마 커스텀 빌드입니다. 기존 악보 편집·재생·Guitar Pro 호환·MIDI·믹서 기능은 그대로 유지됩니다.
 
+v1.2.1에서는 일부 Guitar Pro 악보의 시간 정보를 읽을 때 발생하던 오류를 수정했습니다. 기존 포터블 사용자는 새 폴더에 압축을 풀어 실행하세요.
+
 ### 다운로드 및 실행 방법
-1. [v1.2.0 릴리스 페이지](https://github.com/joystothecore/Tux-Guitar-Custom-Purple-Theme/releases/tag/v1.2.0)에서 `TuxGuitar-Purple-v1.2.0-Windows-x64.zip`을 다운로드합니다.
+1. [v1.2.1 릴리스 페이지](https://github.com/joystothecore/Tux-Guitar-Custom-Purple-Theme/releases/tag/v1.2.1)에서 `TuxGuitar-Purple-v1.2.1-Windows-x64.zip`을 다운로드합니다.
 2. 원하는 폴더에 압축을 푼 뒤 **`TuxGuitar-Purple.exe`**를 더블클릭해 실행합니다.
    - 별도의 Java 설치가 필요 없으며(Java 21 런타임 내장), 불필요한 CMD 창이 뜨지 않습니다.
    - 모든 설정은 포터블 폴더 내부 `profile\`에 독립 저장되므로 기존 TuxGuitar 설치본 및 `%APPDATA%\tuxguitar` 설정을 건드리지 않습니다.
